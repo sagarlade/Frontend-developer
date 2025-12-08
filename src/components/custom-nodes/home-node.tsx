@@ -63,7 +63,7 @@ const HomeNode = ({ id, data }: NodeProps<HomeNodeData>) => {
           <SortableContext items={data.sections} strategy={verticalListSortingStrategy}>
             <div className="space-y-2">
               {data.sections.map((section) => (
-                <SectionCard key={section.id} id={section.id} title={section.title} />
+                <SectionCard key={section.id} id={section.id} title={section.title} isHero={section.id === 'hero'} />
               ))}
             </div>
           </SortableContext>

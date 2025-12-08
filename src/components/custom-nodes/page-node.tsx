@@ -5,16 +5,23 @@ import { PageData } from '@/lib/initial-data';
 import { cn } from '@/lib/utils';
 import { Card, CardTitle } from '@/components/ui/card';
 
+const levelColors = [
+    'bg-primary/20 border-primary/80', // level 1 (home)
+    'bg-accent/40 border-accent/80', // level 2
+    'bg-secondary border-border', // level 3
+    'bg-muted border-border', // level 4
+]
+
+const handleColors = [
+    '!bg-primary',
+    '!bg-accent',
+    '!bg-gray-400',
+    '!bg-gray-300',
+]
+
 const PageNode = ({ data }: NodeProps<PageData>) => {
-  const levelColor =
-    data.level === 2
-      ? 'bg-accent/40 border-accent/80'
-      : 'bg-secondary border-border';
-  
-  const handleColor =
-    data.level === 2
-      ? '!bg-accent'
-      : '!bg-gray-400';
+  const levelColor = levelColors[data.level - 1] || levelColors[levelColors.length - 1];
+  const handleColor = handleColors[data.level - 1] || handleColors[handleColors.length - 1];
 
   return (
     <Card

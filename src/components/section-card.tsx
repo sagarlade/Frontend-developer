@@ -9,9 +9,10 @@ import { cn } from '@/lib/utils';
 type SectionCardProps = {
   id: string;
   title: string;
+  isHero?: boolean;
 };
 
-const SectionCard = ({ id, title }: SectionCardProps) => {
+const SectionCard = ({ id, title, isHero = false }: SectionCardProps) => {
   const {
     attributes,
     listeners,
@@ -32,7 +33,8 @@ const SectionCard = ({ id, title }: SectionCardProps) => {
         <Card
           className={cn(
             'p-2 flex items-center justify-between bg-card/80 backdrop-blur-sm cursor-grab active:cursor-grabbing',
-            isDragging && 'shadow-lg ring-2 ring-primary'
+            isDragging && 'shadow-lg ring-2 ring-primary',
+            isHero && 'bg-accent/30 border-accent/60'
           )}
         >
           <span className="text-sm font-medium">{title}</span>
